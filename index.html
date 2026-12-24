@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mama und Papa in Barcelona · 2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            sand: '#F4F8FB',
+            culture: {
+              DEFAULT: '#1D4ED8',
+              light: '#EFF6FF',
+              border: '#BFDBFE',
+              dark: '#1E3A8A',
+            },
+            sport: {
+              DEFAULT: '#0369A1',
+              light: '#E0F2FE',
+              border: '#7DD3FC',
+              dark: '#0C4A6E',
+            },
+            street: {
+              DEFAULT: '#B91C1C',
+              light: '#FEF2F2',
+              border: '#FECACA',
+              dark: '#7F1D1D',
+            },
+            holly: '#991B1B',
+            ice: '#EBF4FA'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F4F8FB;
+      background-image: radial-gradient(circle at 12% 8%, rgba(186, 230, 253, 0.35), transparent 36%), radial-gradient(circle at 88% 12%, rgba(254, 202, 202, 0.25), transparent 32%);
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F8FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #BAE6FD;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7DD3FC;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-sky-50/95 via-white/95 to-red-50/90 backdrop-blur-xs border-b border-sky-200/80 sticky top-0 z-30">
+    <div class="h-1 bg-gradient-to-r from-sky-400 via-red-600 to-sky-400"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-red-700 text-sky-50 font-bold text-base shadow-xs ring-2 ring-sky-200">
+              BCN
+            </span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              Mama und Papa in Barcelona <span class="text-red-700 font-semibold">2027</span>
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Frohe Weihnachten! · February 1 – April 30, 2027 · Culture, Live Sports &amp; Open Street Festivities
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="btn-saved-toggle"
+            type="button"
+            onclick="toggleSavedOnly()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border border-gray-200 bg-white text-gray-700 hover:bg-red-50 hover:border-red-300 transition-colors"
+          >
+            <svg id="saved-star-icon" class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+            </svg>
+            <span>My Trip</span>
+            <span id="saved-count-badge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-700">0</span>
+          </button>
+
+          <button
+            id="btn-export-saved"
+            type="button"
+            onclick="exportSavedICS()"
+            title="Download all starred events as a single .ics calendar file"
+            class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium border border-red-300 bg-red-50 text-red-900 hover:bg-red-100 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Export Trip (.ics)</span>
+          </button>
+
+          <div class="inline-flex rounded-xl bg-gray-100 p-1 border border-gray-200" role="group">
+            <button
+              id="view-grid-btn"
+              type="button"
+              onclick="setView('grid')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white text-gray-900 shadow-xs transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+              <span>Calendar</span>
+            </button>
+            <button
+              id="view-agenda-btn"
+              type="button"
+              onclick="setView('agenda')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+              <span>Agenda</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Row: Category Pills + Search -->
+      <div class="mt-4 pt-4 border-t border-gray-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" id="category-filters">
+          <button
+            type="button"
+            data-cat="all"
+            onclick="setCategory('all')"
+            class="cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all bg-red-700 text-white border-red-700"
+          >
+            <span>All Events</span>
+            <span id="count-all" class="px-1.5 py-0.2 rounded-full text-xs bg-white/20 text-white">0</span>
+          </button>
+
+          <button
+            type="button"
+            data-cat="culture"
+            onclick="setCategory('culture')"
+            class="cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all bg-culture-light text-culture border-culture-border hover:bg-blue-100"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-culture"></span>
+            <span>Culture</span>
+            <span id="count-culture" class="px-1.5 py-0.2 rounded-full text-xs bg-white text-culture font-semibold">0</span>
+          </button>
+
+          <button
+            type="button"
+            data-cat="sport"
+            onclick="setCategory('sport')"
+            class="cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all bg-sport-light text-sport border-sport-border hover:bg-sky-100"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-sport"></span>
+            <span>Sport</span>
+            <span id="count-sport" class="px-1.5 py-0.2 rounded-full text-xs bg-white text-sport font-semibold">0</span>
+          </button>
+
+          <button
+            type="button"
+            data-cat="street"
+            onclick="setCategory('street')"
+            class="cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all bg-street-light text-street border-street-border hover:bg-red-100"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-street"></span>
+            <span>Open Street Events</span>
+            <span id="count-street" class="px-1.5 py-0.2 rounded-full text-xs bg-white text-street font-semibold">0</span>
+          </button>
+        </div>
+
+        <div class="relative w-full lg:w-80">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Search Palau, Flamenco, Barça, Guitar BCN..."
+            class="w-full pl-10 pr-9 py-2 rounded-xl border border-gray-200 bg-sand text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-gray-400 transition-colors"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1"
+            aria-label="Clear search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+      <div class="flex items-center gap-2">
+        <button
+          id="prev-month-btn"
+          type="button"
+          onclick="changeMonth(-1)"
+          class="p-2 rounded-xl bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          aria-label="Previous month"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+
+        <div class="inline-flex bg-white p-1 rounded-xl border border-gray-200 shadow-2xs">
+          <button
+            type="button"
+            data-month="1"
+            onclick="selectMonth(1)"
+            class="month-tab px-3.5 sm:px-5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-red-700 text-white"
+          >
+            Feb <span class="hidden sm:inline">2027</span>
+          </button>
+          <button
+            type="button"
+            data-month="2"
+            onclick="selectMonth(2)"
+            class="month-tab px-3.5 sm:px-5 py-1.5 rounded-lg text-sm font-semibold transition-all text-gray-600 hover:text-gray-900"
+          >
+            Mar <span class="hidden sm:inline">2027</span>
+          </button>
+          <button
+            type="button"
+            data-month="3"
+            onclick="selectMonth(3)"
+            class="month-tab px-3.5 sm:px-5 py-1.5 rounded-lg text-sm font-semibold transition-all text-gray-600 hover:text-gray-900"
+          >
+            Apr <span class="hidden sm:inline">2027</span>
+          </button>
+        </div>
+
+        <button
+          id="next-month-btn"
+          type="button"
+          onclick="changeMonth(1)"
+          class="p-2 rounded-xl bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          aria-label="Next month"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-3">
+        <h2 id="month-heading" class="text-lg sm:text-xl font-bold text-gray-900">February 2027</h2>
+        <span id="month-event-summary" class="text-xs font-medium px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-600">
+          21 events
+        </span>
+      </div>
+    </div>
+
+    <section id="calendar-view" class="bg-white rounded-2xl border border-sky-200 shadow-xs overflow-hidden">
+      <div class="grid grid-cols-7 bg-sky-50/90 border-b border-sky-200">
+        <div class="py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-500">Mon</div>
+        <div class="py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-500">Tue</div>
+        <div class="py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-500">Wed</div>
+        <div class="py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-500">Thu</div>
+        <div class="py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-500">Fri</div>
+        <div class="py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-600">Sat</div>
+        <div class="py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-600">Sun</div>
+      </div>
+      <div id="calendar-grid" class="grid grid-cols-7 divide-x divide-y divide-gray-100"></div>
+    </section>
+
+    <section id="agenda-view" class="hidden space-y-4"></section>
+
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-gray-200 p-10 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-gray-100 text-gray-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+        </svg>
+      </div>
+      <h3 class="text-base font-semibold text-gray-900">No matching events found</h3>
+      <p class="text-sm text-gray-500 mt-1 max-w-md mx-auto">
+        Try clearing your search term, switching categories, or checking another month.
+      </p>
+      <button
+        type="button"
+        onclick="resetAllFilters()"
+        class="mt-4 inline-flex items-center px-4 py-2 rounded-xl text-sm font-medium bg-red-700 text-white hover:bg-gray-800 transition-colors"
+      >
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-gray-200/70 text-xs text-gray-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <p>Barcelona 2027 Travel &amp; Cultural Event Guide · Click any date or event card for details, links &amp; calendar export.</p>
+    <div class="flex items-center gap-4">
+      <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-culture"></span>Culture</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sport"></span>Sport</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-street"></span>Open Street Events</span>
+    </div>
+  </footer>
+
+  <!-- Day / Event Detail Modal -->
+  <div
+    id="detail-modal"
+    class="hidden fixed inset-0 z-50 overflow-y-auto"
+    aria-labelledby="modal-title"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="fixed inset-0 bg-gray-900/40 backdrop-blur-xs transition-opacity" onclick="closeModal()"></div>
+    <div class="flex min-h-full items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="relative w-full sm:max-w-2xl bg-white rounded-t-3xl sm:rounded-2xl shadow-xl border border-gray-200 overflow-hidden transform transition-all max-h-[90vh] flex flex-col">
+        <div class="px-5 sm:px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-sand">
+          <div>
+            <p id="modal-subtitle" class="text-xs font-semibold uppercase tracking-wider text-gray-400">Selected Date</p>
+            <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-gray-900 mt-0.5">Monday, February 1, 2027</h3>
+          </div>
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="p-2 rounded-xl bg-white border border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 transition-colors"
+            aria-label="Close modal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-red-700 text-white text-sm font-medium shadow-lg"
+  >
+    <span id="toast-message">Saved to My Trip</span>
+  </div>
+
+  <script>
+    const URLS = {
+      barcaBasket: 'https://www.fcbarcelona.com/en/baloncesto/primer-equipo/calendario',
+      liceu: 'https://www.liceubarcelona.cat/en/newseason',
+      palauMusica: 'https://www.palaumusica.cat/en/programme_1158636',
+      guitarBcn: 'https://beteve.cat/agenda/guitar-bcn-festival/',
+      mitjaMarato: 'https://www.mitjamarato.barcelona/en/',
+      zurichMarato: 'https://zurichmaratobarcelona.es/en/',
+      daFilm: 'https://www.spain.info/en/calendar/da-film-festival-barcelona/',
+      bcnFilm: 'https://www.bcnfilmfest.com/en',
+      atpBcn: 'https://www.atptour.com/en/tournaments/barcelona/425/overview',
+      santJordiArena: 'https://palausantjordi.barcelona/en/events?page=3',
+      razzmatazz: 'https://www.salarazzmatazz.com/',
+      apolo: 'https://sala-apolo.com/en',
+      parallel62: 'https://www.paralel62.club/',
+      luzDeGas: 'https://www.luzdegas.com/',
+      granGalaFlamenco: 'https://www.grangalaflamenco.com/en/show-flamenco-barcelona/#calendar'
+    };
+
+    const EVENTS = [
+      // FEBRUARY 2027
+      {
+        id: 'feb-03-asvel',
+        title: 'Barça vs. LDLC ASVEL (EuroLeague)',
+        category: 'sport',
+        startDate: '2027-02-03',
+        endDate: '2027-02-03',
+        dateLabel: 'Wed, Feb 3, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'Tip-off 20:30. EuroLeague home clash (verify exact round date on FC Barcelona schedule).',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'feb-04-carnaval',
+        title: 'Carnaval de Barcelona',
+        category: 'street',
+        startDate: '2027-02-04',
+        endDate: '2027-02-10',
+        dateLabel: 'Feb 4–10, 2027',
+        venue: 'Citywide (Sants & Gràcia)',
+        details: 'Free street festival: Dijous Gras & Taronjada orange-confetti battle (Feb 4), main neighborhood parades (Sat Feb 6), Entierro de la Sardina (Feb 10).'
+      },
+      {
+        id: 'feb-05-llum',
+        title: 'Llum BCN (Light Arts Festival)',
+        category: 'street',
+        startDate: '2027-02-05',
+        endDate: '2027-02-07',
+        dateLabel: 'Feb 5–7, 2027',
+        venue: 'Poblenou & Disseny Hub',
+        details: 'Free nighttime outdoor urban light installations across Poblenou.'
+      },
+      {
+        id: 'feb-06-belen',
+        title: 'Belén Aguilera (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-02-06',
+        endDate: '2027-02-06',
+        dateLabel: 'Sat, Feb 6, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: 'Catalan pop singer inside the Modernista auditorium.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'feb-06-nina',
+        title: 'Niña Polaca (Cruïlla Concerts)',
+        category: 'culture',
+        startDate: '2027-02-06',
+        endDate: '2027-02-06',
+        dateLabel: 'Sat, Feb 6, 2027',
+        venue: 'Sala Razzmatazz 1',
+        details: 'High-energy Spanish indie-rock concert.',
+        url: URLS.razzmatazz
+      },
+      {
+        id: 'feb-07-tenerife',
+        title: 'Barça vs. La Laguna Tenerife (Liga ACB)',
+        category: 'sport',
+        startDate: '2027-02-07',
+        endDate: '2027-02-07',
+        dateLabel: 'Sun, Feb 7, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'Tip-off 17:00. Spanish league basketball.',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'feb-11-concertgebouw',
+        title: 'Royal Concertgebouw Orchestra & Klaus Mäkelä',
+        category: 'culture',
+        startDate: '2027-02-11',
+        endDate: '2027-02-11',
+        dateLabel: 'Thu, Feb 11, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: 'One-night symphonic gala with violinist Lisa Batiashvili.',
+        url: URLS.palauMusica
+      },
+      {
+        id: 'feb-11-guille',
+        title: 'Guille Galván (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-02-11',
+        endDate: '2027-02-11',
+        dateLabel: 'Thu, Feb 11, 2027',
+        venue: 'Luz de Gas',
+        details: 'Intimate solo show by the Vetusta Morla guitarist.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'feb-11-fito',
+        title: 'Fito & Fitipaldis (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-02-11',
+        endDate: '2027-02-12',
+        dateLabel: 'Feb 11–12, 2027',
+        venue: 'Gran Teatre del Liceu',
+        details: 'Two-night theater stop on their Aullidos Tour.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'feb-12-eulalia',
+        title: 'Festes de Santa Eulàlia',
+        category: 'street',
+        startDate: '2027-02-12',
+        endDate: '2027-02-14',
+        dateLabel: 'Feb 12–14, 2027',
+        venue: 'Ciutat Vella (Plaça Sant Jaume, Cathedral, Born)',
+        details: "Barcelona's winter co-patron festival: castellers (human towers), correfocs (fire runs), Gegants parades, and free museum open days."
+      },
+      {
+        id: 'feb-12-sadness',
+        title: 'Carlos Sadness (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-02-12',
+        endDate: '2027-02-12',
+        dateLabel: 'Fri, Feb 12, 2027',
+        venue: 'Sala Apolo',
+        details: 'Barcelona indie-pop hometown show.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'feb-12-llergo',
+        title: 'María José Llergo (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-02-12',
+        endDate: '2027-02-12',
+        dateLabel: 'Fri, Feb 12, 2027',
+        venue: 'La Paloma',
+        details: 'Avant-garde flamenco/folk performance inside a historic dance hall.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'feb-13-sarria',
+        title: 'Sarria (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-02-13',
+        endDate: '2027-02-13',
+        dateLabel: 'Sat, Feb 13, 2027',
+        venue: 'Sidecar',
+        details: 'Psychedelic rock club gig in Plaça Reial.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'feb-14-mitja',
+        title: 'Hyundai Mitja Marató Barcelona',
+        category: 'sport',
+        startDate: '2027-02-14',
+        endDate: '2027-02-14',
+        dateLabel: 'Sun, Feb 14, 2027',
+        venue: 'Citywide',
+        details: 'Barcelona Half Marathon through the city center (free to spectate along route).',
+        url: URLS.mitjaMarato
+      },
+      {
+        id: 'feb-18-almost',
+        title: 'Almost Monday',
+        category: 'culture',
+        startDate: '2027-02-18',
+        endDate: '2027-02-18',
+        dateLabel: 'Thu, Feb 18, 2027',
+        venue: 'Razzmatazz 2',
+        details: 'California indie-pop concert.',
+        url: URLS.razzmatazz
+      },
+      {
+        id: 'feb-19-ryoanji',
+        title: 'Ryoan-ji: John Cage & Frederic Amat',
+        category: 'culture',
+        startDate: '2027-02-19',
+        endDate: '2027-02-19',
+        dateLabel: 'Fri, Feb 19, 2027',
+        venue: 'Gran Teatre del Liceu',
+        details: 'One-night avant-garde fusion of experimental music and visual art.',
+        url: URLS.liceu
+      },
+      {
+        id: 'feb-20-mozart',
+        title: "Mozart's Requiem",
+        category: 'culture',
+        startDate: '2027-02-20',
+        endDate: '2027-02-20',
+        dateLabel: 'Sat, Feb 20, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: 'Choral and orchestral performance in the main concert hall.',
+        url: URLS.palauMusica
+      },
+      {
+        id: 'feb-25-pelae',
+        title: 'María Peláe (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-02-25',
+        endDate: '2027-02-25',
+        dateLabel: 'Thu, Feb 25, 2027',
+        venue: 'Paral·lel 62',
+        details: 'Theatrical, flamenco-rooted Spanish singer-songwriter.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'feb-25-negativos',
+        title: 'Los Negativos (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-02-25',
+        endDate: '2027-02-25',
+        dateLabel: 'Thu, Feb 25, 2027',
+        venue: 'La [2] de Apolo',
+        details: 'Cult Barcelona garage/psychedelic rock band.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'feb-27-pignoise',
+        title: 'Pignoise (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-02-27',
+        endDate: '2027-02-27',
+        dateLabel: 'Sat, Feb 27, 2027',
+        venue: 'Sant Jordi Club',
+        details: 'Spanish pop-punk concert.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'feb-28-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-02-28',
+        endDate: '2027-02-28',
+        dateLabel: 'Sun, Feb 28, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      }
+
+      // MARCH 2027
+      {
+        id: 'mar-03-santmedir',
+        title: 'Festes de Sant Medir',
+        category: 'street',
+        startDate: '2027-03-03',
+        endDate: '2027-03-03',
+        dateLabel: 'Wed, Mar 3, 2027',
+        venue: 'Gràcia & Sant Gervasi',
+        details: 'Free one-day Barcelona tradition: horse-drawn carriages parade tossing tons of wrapped sweets to spectators.'
+      },
+      {
+        id: 'mar-05-clasico',
+        title: 'Barça vs. Real Madrid (EuroLeague)',
+        category: 'sport',
+        startDate: '2027-03-05',
+        endDate: '2027-03-05',
+        dateLabel: 'Fri, Mar 5, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'El Clásico basketball rivalry — Tip-off 20:30.',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'mar-06-xarim',
+        title: 'Xarim Aresté (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-03-06',
+        endDate: '2027-03-06',
+        dateLabel: 'Sat, Mar 6, 2027',
+        venue: 'La [2] de Apolo',
+        details: 'Acclaimed Catalan rock/blues singer-songwriter.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'mar-07-bilbao',
+        title: 'Barça vs. Surne Bilbao Basket (Liga ACB)',
+        category: 'sport',
+        startDate: '2027-03-07',
+        endDate: '2027-03-07',
+        dateLabel: 'Sun, Mar 7, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'Morning basketball game — Tip-off 12:00.',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'mar-11-xoel',
+        title: 'Xoel López (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-03-11',
+        endDate: '2027-03-11',
+        dateLabel: 'Thu, Mar 11, 2027',
+        venue: 'Razzmatazz',
+        details: 'Galician indie-rock favorite.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'mar-12-baskonia',
+        title: 'Barça vs. Kosner Baskonia (EuroLeague)',
+        category: 'sport',
+        startDate: '2027-03-12',
+        endDate: '2027-03-12',
+        dateLabel: 'Fri, Mar 12, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'All-Spanish EuroLeague clash — Tip-off 20:30.',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'mar-12-pastori',
+        title: 'Niña Pastori',
+        category: 'culture',
+        startDate: '2027-03-12',
+        endDate: '2027-03-12',
+        dateLabel: 'Fri, Mar 12, 2027',
+        venue: 'Gran Teatre del Liceu',
+        details: "One-night flamenco concert in Barcelona's historic opera house.",
+        url: URLS.liceu
+      },
+      {
+        id: 'mar-12-dollar',
+        title: 'Dollar Selmouni (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-03-12',
+        endDate: '2027-03-12',
+        dateLabel: 'Fri, Mar 12, 2027',
+        venue: 'La [2] de Apolo',
+        details: 'R&B, soul, and flamenco-urban fusion.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'mar-14-marato',
+        title: 'Zurich Marató Barcelona',
+        category: 'sport',
+        startDate: '2027-03-14',
+        endDate: '2027-03-14',
+        dateLabel: 'Sun, Mar 14, 2027',
+        venue: 'Citywide',
+        details: 'Full city marathon with live music checkpoints (free to spectate).',
+        url: URLS.zurichMarato
+      },
+      {
+        id: 'mar-19-hapoel',
+        title: 'Barça vs. Hapoel Tel Aviv (EuroLeague)',
+        category: 'sport',
+        startDate: '2027-03-19',
+        endDate: '2027-03-19',
+        dateLabel: 'Fri, Mar 19, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'Tip-off 20:30. EuroLeague home fixture (verify exact round date on FC Barcelona schedule).',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'mar-19-antonio',
+        title: 'Antonio José (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-03-19',
+        endDate: '2027-03-19',
+        dateLabel: 'Fri, Mar 19, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: 'Spanish pop with strong Andalusian/flamenco roots.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'mar-20-superliga2',
+        title: 'Superliga 2 Volleyball Regular-Season Finale',
+        category: 'sport',
+        startDate: '2027-03-20',
+        endDate: '2027-03-20',
+        dateLabel: 'Sat, Mar 20, 2027',
+        venue: 'Poliesportiu Municipal La Marina',
+        details: 'Final regular-season round for CVB Barça / Barça Voleibol (€5–€12 at door).',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'mar-20-santjosep',
+        title: 'Festes de Sant Josep Oriol (Festes del Pi)',
+        category: 'street',
+        startDate: '2027-03-20',
+        endDate: '2027-03-21',
+        dateLabel: 'Mar 20–21, 2027',
+        venue: 'Barri Gòtic (Plaça del Pi)',
+        details: 'Free historic neighborhood festival with Gegants del Pi, Catalan folk music, and street parades.'
+      },
+      {
+        id: 'mar-21-andorra',
+        title: 'Barça vs. MoraBanc Andorra (Liga ACB)',
+        category: 'sport',
+        startDate: '2027-03-21',
+        endDate: '2027-03-21',
+        dateLabel: 'Sun, Mar 21, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'Pyrenean derby — Tip-off 17:00 (verify exact round date on FC Barcelona schedule).',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'mar-21-semanasanta',
+        title: 'Semana Santa & La Mona de Pascua',
+        category: 'street',
+        startDate: '2027-03-21',
+        endDate: '2027-03-29',
+        dateLabel: 'Mar 21–29, 2027',
+        venue: 'Citywide / Catedral',
+        details: 'Palm markets outside the Cathedral (Mar 21), Good Friday processions (Mar 26), Easter Monday chocolate sculptures (Mar 29).'
+      },
+      {
+        id: 'mar-23-yerai',
+        title: 'Yerai Cortés (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-03-23',
+        endDate: '2027-03-23',
+        dateLabel: 'Tue, Mar 23, 2027',
+        venue: 'Gran Teatre del Liceu',
+        details: 'One-night contemporary flamenco guitar showcase.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'mar-07-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-03-07',
+        endDate: '2027-03-07',
+        dateLabel: 'Sun, Mar 7, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'mar-10-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-03-10',
+        endDate: '2027-03-10',
+        dateLabel: 'Wed, Mar 10, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'mar-14-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-03-14',
+        endDate: '2027-03-14',
+        dateLabel: 'Sun, Mar 14, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'mar-21-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-03-21',
+        endDate: '2027-03-21',
+        dateLabel: 'Sun, Mar 21, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'mar-23-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-03-23',
+        endDate: '2027-03-23',
+        dateLabel: 'Tue, Mar 23, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'mar-26-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-03-26',
+        endDate: '2027-03-26',
+        dateLabel: 'Fri, Mar 26, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'mar-28-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-03-28',
+        endDate: '2027-03-28',
+        dateLabel: 'Sun, Mar 28, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'mar-30-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-03-30',
+        endDate: '2027-03-30',
+        dateLabel: 'Tue, Mar 30, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      }
+
+      // APRIL 2027
+      {
+        id: 'apr-01-jacoba',
+        title: 'Carlos de Jacoba + Ciutat (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-04-01',
+        endDate: '2027-04-01',
+        dateLabel: 'Thu, Apr 1, 2027',
+        venue: 'Paral·lel 62',
+        details: 'Flamenco guitar paired with contemporary Barcelona electronic production.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'apr-02-pao',
+        title: 'Barça vs. Panathinaikos Athens (EuroLeague)',
+        category: 'sport',
+        startDate: '2027-04-02',
+        endDate: '2027-04-02',
+        dateLabel: 'Fri, Apr 2, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'Top European basketball clash — Tip-off 20:30.',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'apr-06-bayern',
+        title: 'Barça vs. FC Bayern Munich (EuroLeague)',
+        category: 'sport',
+        startDate: '2027-04-06',
+        endDate: '2027-04-06',
+        dateLabel: 'Tue, Apr 6, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'Tip-off 20:45. EuroLeague basketball.',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'apr-06-dyango',
+        title: 'Dyango (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-04-06',
+        endDate: '2027-04-06',
+        dateLabel: 'Tue, Apr 6, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: 'Legendary Catalan ballad singer performing in a landmark hometown hall.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'apr-09-boltogrande',
+        title: 'BoltóGrande (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-04-09',
+        endDate: '2027-04-09',
+        dateLabel: 'Fri, Apr 9, 2027',
+        venue: 'Luz de Gas',
+        details: 'Solo project by Catalan trombonist Guillem Boltó.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'apr-10-bcnopen',
+        title: 'Barcelona Open Banc Sabadell (Conde de Godó)',
+        category: 'sport',
+        startDate: '2027-04-10',
+        endDate: '2027-04-18',
+        dateLabel: 'Apr 10–18, 2027',
+        venue: 'Real Club de Tenis Barcelona',
+        details: 'ATP 500 clay tennis tournament (Qualifying Apr 10–11 €26–€46; 1R Apr 12–13 €21–€112; R16 Apr 14–15 €48–€85; QF Apr 16; SF Apr 17; Finals Apr 18).',
+        url: URLS.atpBcn
+      },
+      {
+        id: 'apr-11-burgos',
+        title: 'Barça vs. San Pablo Burgos (Liga ACB)',
+        category: 'sport',
+        startDate: '2027-04-11',
+        endDate: '2027-04-11',
+        dateLabel: 'Sun, Apr 11, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'Tip-off 17:00. Spanish league basketball.',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'apr-15-volleyplayoffs',
+        title: 'Superliga 2 Volleyball Promotion Playoffs (Fase Final)',
+        category: 'sport',
+        startDate: '2027-04-15',
+        endDate: '2027-04-18',
+        dateLabel: 'Apr 15–18, 2027',
+        venue: 'TBC (RFEVB host venue)',
+        details: 'Four-day promotion tournament to Liga Iberdrola / Superliga.',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'apr-16-partizan',
+        title: 'Barça vs. Partizan Belgrade (EuroLeague)',
+        category: 'sport',
+        startDate: '2027-04-16',
+        endDate: '2027-04-16',
+        dateLabel: 'Fri, Apr 16, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'EuroLeague regular-season finale — Tip-off 20:30.',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'apr-16-herzog',
+        title: 'Ivan Herzog (Guitar BCN)',
+        category: 'culture',
+        startDate: '2027-04-16',
+        endDate: '2027-04-16',
+        dateLabel: 'Fri, Apr 16, 2027',
+        venue: 'Sala Apolo',
+        details: 'Indie-pop concert.',
+        url: URLS.guitarBcn
+      },
+      {
+        id: 'apr-18-murcia',
+        title: 'Barça vs. UCAM Murcia (Liga ACB)',
+        category: 'sport',
+        startDate: '2027-04-18',
+        endDate: '2027-04-18',
+        dateLabel: 'Sun, Apr 18, 2027',
+        venue: 'Palau Blaugrana',
+        details: 'Tip-off 19:00. Spanish league basketball.',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'apr-23-santjordi',
+        title: "Diada de Sant Jordi (St. George's Day)",
+        category: 'street',
+        startDate: '2027-04-23',
+        endDate: '2027-04-23',
+        dateLabel: 'Fri, Apr 23, 2027',
+        venue: 'Citywide (Passeig de Gràcia, La Rambla)',
+        details: 'Free street celebration: thousands of bookstalls, author signings, rose vendors, live sardanes, and open-door landmarks.'
+      },
+      {
+        id: 'apr-23-feria',
+        title: 'Feria de Abril de Catalunya',
+        category: 'street',
+        startDate: '2027-04-23',
+        endDate: '2027-04-30',
+        dateLabel: 'Apr 23–30, 2027',
+        venue: 'Parc del Fòrum',
+        details: 'Massive Andalusian fair by the sea with free entry, casetas, live flamenco & sevillanas dancing, and fairground rides.'
+      },
+      {
+        id: 'apr-24-beachvolley',
+        title: 'Vichy Catalan Volei Tour (Beach Volleyball)',
+        category: 'sport',
+        startDate: '2027-04-24',
+        endDate: '2027-04-25',
+        dateLabel: 'Apr 24–25, 2027',
+        venue: 'Bogatell & Nova Icària Beaches',
+        details: 'Spring Catalan beach volleyball outdoor opener (free beachside bleachers).',
+        url: URLS.barcaBasket
+      },
+      {
+        id: 'apr-04-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-04-04',
+        endDate: '2027-04-04',
+        dateLabel: 'Sun, Apr 4, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'apr-11-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-04-11',
+        endDate: '2027-04-11',
+        dateLabel: 'Sun, Apr 11, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'apr-14-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-04-14',
+        endDate: '2027-04-14',
+        dateLabel: 'Wed, Apr 14, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'apr-18-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-04-18',
+        endDate: '2027-04-18',
+        dateLabel: 'Sun, Apr 18, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      },
+      {
+        id: 'apr-25-flamenco',
+        title: 'Gran Gala Flamenco',
+        category: 'culture',
+        startDate: '2027-04-25',
+        endDate: '2027-04-25',
+        dateLabel: 'Sun, Apr 25, 2027',
+        venue: 'Palau de la Música Catalana',
+        details: "Traditional flamenco music and dance production inside the Palau's main hall.",
+        url: URLS.granGalaFlamenco
+      }
+    ];
+
+    const STORAGE_KEY = 'bcn_2027_saved_events';
+    const MONTH_NAMES = { 1: 'February 2027', 2: 'March 2027', 3: 'April 2027' };
+
+    const CATEGORY_META = {
+      culture: {
+        label: 'Culture',
+        dotClass: 'bg-culture',
+        pillClass: 'bg-culture-light text-culture border-culture-border hover:bg-blue-100',
+        badgeClass: 'bg-culture-light text-culture border-culture-border'
+      },
+      sport: {
+        label: 'Sport',
+        dotClass: 'bg-sport',
+        pillClass: 'bg-sport-light text-sport border-sport-border hover:bg-sky-100',
+        badgeClass: 'bg-sport-light text-sport border-sport-border'
+      },
+      street: {
+        label: 'Open Street Events',
+        dotClass: 'bg-street',
+        pillClass: 'bg-street-light text-street border-street-border hover:bg-red-100',
+        badgeClass: 'bg-street-light text-street border-street-border'
+      }
+    };
+
+    let state = {
+      month: 1,
+      view: 'grid',
+      category: 'all',
+      search: '',
+      savedOnly: false,
+      savedIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')),
+      activeModalDate: null,
+      activeModalEventId: null
+    };
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function toDateStr(year, monthIndex, day) { return `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`; }
+
+    function formatHumanDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString('en-US', {
+        weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+      });
+    }
+
+    function getEventLinkHtml(ev) {
+      if (ev.category === 'street' || !ev.url) return '';
+      return `
+        <a
+          href="${ev.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="event.stopPropagation()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-blue-100 transition-colors"
+        >
+          <span>Official Info / Tickets</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      `;
+    }
+
+    function getFilteredEvents() {
+      const q = state.search.trim().toLowerCase();
+      return EVENTS.filter(ev => {
+        if (state.category !== 'all' && ev.category !== state.category) return false;
+        if (state.savedOnly && !state.savedIds.has(ev.id)) return false;
+        if (q) {
+          const haystack = `${ev.title} ${ev.venue} ${ev.details} ${ev.dateLabel}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getEventsForDate(dateStr, filteredList) {
+      return filteredList.filter(ev => dateStr >= ev.startDate && dateStr <= ev.endDate);
+    }
+
+    function getEventsForMonth(monthIndex, filteredList) {
+      const monthStart = toDateStr(2027, monthIndex, 1);
+      const daysInMonth = new Date(2027, monthIndex + 1, 0).getDate();
+      const monthEnd = toDateStr(2027, monthIndex, daysInMonth);
+      return filteredList.filter(ev => ev.endDate >= monthStart && ev.startDate <= monthEnd);
+    }
+
+    function selectMonth(m) { state.month = m; renderAll(); }
+    function changeMonth(delta) {
+      const next = state.month + delta;
+      if (next >= 1 && next <= 3) { state.month = next; renderAll(); }
+    }
+    function setView(viewName) { state.view = viewName; renderAll(); }
+    function setCategory(cat) { state.category = cat; renderAll(); }
+
+    function handleSearch(val) {
+      state.search = val;
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !val);
+      renderAll();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      handleSearch('');
+    }
+
+    function toggleSavedOnly() { state.savedOnly = !state.savedOnly; renderAll(); }
+    function resetAllFilters() { state.category = 'all'; state.savedOnly = false; clearSearch(); renderAll(); }
+
+    function toggleStarEvent(eventId, e) {
+      if (e) e.stopPropagation();
+      if (state.savedIds.has(eventId)) {
+        state.savedIds.delete(eventId);
+        showToast('Removed from My Trip');
+      } else {
+        state.savedIds.add(eventId);
+        showToast('Saved to My Trip ★');
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.savedIds]));
+      renderAll();
+      if (state.activeModalDate) openDayModal(state.activeModalDate, state.activeModalEventId);
+    }
+
+    function escapeICS(text) {
+      return text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    }
+
+    function nextDayStr(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + 1));
+      return `${dt.getUTCFullYear()}${pad2(dt.getUTCMonth() + 1)}${pad2(dt.getUTCDate())}`;
+    }
+
+    function buildICSContent(eventsArray) {
+      const lines = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Barcelona 2027 Interactive Calendar//EN',
+        'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'
+      ];
+      eventsArray.forEach(ev => {
+        const dtStart = ev.startDate.replace(/-/g, '');
+        const dtEnd = nextDayStr(ev.endDate);
+        const desc = `[${CATEGORY_META[ev.category].label}] ${ev.details}${ev.url ? ' Link: ' + ev.url : ''}`;
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${ev.id}@barcelona2027.local`,
+          'DTSTAMP:20261222T120000Z',
+          `DTSTART;VALUE=DATE:${dtStart}`,
+          `DTEND;VALUE=DATE:${dtEnd}`,
+          `SUMMARY:${escapeICS(ev.title)}`,
+          `LOCATION:${escapeICS(ev.venue + ', Barcelona, Spain')}`,
+          `DESCRIPTION:${escapeICS(desc)}`,
+          ...(ev.url ? [`URL:${ev.url}`] : []),
+          'END:VEVENT'
+        );
+      });
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
+    function downloadFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadEventICS(eventId, e) {
+      if (e) e.stopPropagation();
+      const ev = EVENTS.find(item => item.id === eventId);
+      if (!ev) return;
+      downloadFile(`${ev.id}.ics`, buildICSContent([ev]));
+      showToast('Calendar invite (.ics) downloaded');
+    }
+
+    function exportSavedICS() {
+      const savedEvents = EVENTS.filter(ev => state.savedIds.has(ev.id));
+      if (savedEvents.length === 0) return;
+      downloadFile('barcelona-2027-my-trip.ics', buildICSContent(savedEvents));
+      showToast(`Exported ${savedEvents.length} saved event(s)`);
+    }
+
+    function updateControlsUI(filteredEvents) {
+      const savedCount = state.savedIds.size;
+      document.getElementById('saved-count-badge').textContent = savedCount;
+      const exportBtn = document.getElementById('btn-export-saved');
+      exportBtn.classList.toggle('hidden', savedCount === 0);
+      exportBtn.classList.toggle('inline-flex', savedCount > 0);
+
+      const savedBtn = document.getElementById('btn-saved-toggle');
+      const starIcon = document.getElementById('saved-star-icon');
+      if (state.savedOnly) {
+        savedBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold border border-red-400 bg-red-100 text-red-950 transition-colors';
+        starIcon.setAttribute('fill', 'currentColor');
+      } else {
+        savedBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border border-gray-200 bg-white text-gray-700 hover:bg-red-50 hover:border-red-300 transition-colors';
+        starIcon.setAttribute('fill', 'none');
+      }
+
+      const gridBtn = document.getElementById('view-grid-btn');
+      const agendaBtn = document.getElementById('view-agenda-btn');
+      const activeCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white text-gray-900 shadow-xs transition-all';
+      const inactiveCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 transition-all';
+      gridBtn.className = state.view === 'grid' ? activeCls : inactiveCls;
+      agendaBtn.className = state.view === 'agenda' ? activeCls : inactiveCls;
+
+      const q = state.search.trim().toLowerCase();
+      const basePool = EVENTS.filter(ev => {
+        if (state.savedOnly && !state.savedIds.has(ev.id)) return false;
+        if (q) {
+          const haystack = `${ev.title} ${ev.venue} ${ev.details} ${ev.dateLabel}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('count-all').textContent = basePool.length;
+      document.getElementById('count-culture').textContent = basePool.filter(e => e.category === 'culture').length;
+      document.getElementById('count-sport').textContent = basePool.filter(e => e.category === 'sport').length;
+      document.getElementById('count-street').textContent = basePool.filter(e => e.category === 'street').length;
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const cat = btn.dataset.cat;
+        const isActive = state.category === cat;
+        if (cat === 'all') {
+          btn.className = isActive
+            ? 'cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-red-700 text-white border-red-700 shadow-2xs'
+            : 'cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white text-gray-700 border-gray-200 hover:bg-gray-50';
+        } else if (cat === 'culture') {
+          btn.className = isActive
+            ? 'cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border-2 transition-all bg-culture text-white border-culture shadow-2xs'
+            : 'cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all bg-culture-light text-culture border-culture-border hover:bg-blue-100';
+        } else if (cat === 'sport') {
+          btn.className = isActive
+            ? 'cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border-2 transition-all bg-sport text-white border-sport shadow-2xs'
+            : 'cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all bg-sport-light text-sport border-sport-border hover:bg-sky-100';
+        } else if (cat === 'street') {
+          btn.className = isActive
+            ? 'cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border-2 transition-all bg-street text-white border-street shadow-2xs'
+            : 'cat-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all bg-street-light text-street border-street-border hover:bg-red-100';
+        }
+      });
+
+      document.querySelectorAll('.month-tab').forEach(tab => {
+        const m = Number(tab.dataset.month);
+        tab.className = m === state.month
+          ? 'month-tab px-3.5 sm:px-5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-red-700 text-white'
+          : 'month-tab px-3.5 sm:px-5 py-1.5 rounded-lg text-sm font-semibold transition-all text-gray-600 hover:text-gray-900';
+      });
+
+      document.getElementById('prev-month-btn').disabled = state.month === 1;
+      document.getElementById('next-month-btn').disabled = state.month === 3;
+      document.getElementById('month-heading').textContent = MONTH_NAMES[state.month];
+
+      const monthEvents = getEventsForMonth(state.month, filteredEvents);
+      document.getElementById('month-event-summary').textContent =
+        `${monthEvents.length} ${monthEvents.length === 1 ? 'event' : 'events'}`;
+    }
+
+    function renderCalendarGrid(filteredEvents) {
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+      const year = 2027, monthIndex = state.month;
+      const firstDayJs = new Date(year, monthIndex, 1).getDay();
+      const startOffset = (firstDayJs + 6) % 7;
+      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+      for (let cell = 0; cell < totalCells; cell++) {
+        const dayNum = cell - startOffset + 1;
+        if (dayNum < 1 || dayNum > daysInMonth) {
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'min-h-[82px] sm:min-h-[126px] bg-gray-50/60 p-1.5 sm:p-2';
+          grid.appendChild(emptyCell);
+          continue;
+        }
+
+        const dateStr = toDateStr(year, monthIndex, dayNum);
+        const dayEvents = getEventsForDate(dateStr, filteredEvents);
+        const hasSaved = dayEvents.some(ev => state.savedIds.has(ev.id));
+
+        const cellEl = document.createElement('div');
+        cellEl.className = `min-h-[82px] sm:min-h-[126px] p-1.5 sm:p-2 transition-colors flex flex-col justify-between ${
+          dayEvents.length > 0 ? 'bg-white hover:bg-sky-50/70 cursor-pointer' : 'bg-white text-gray-400'
+        }`;
+        if (dayEvents.length > 0) cellEl.onclick = () => openDayModal(dateStr);
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between mb-1';
+        topRow.innerHTML = `
+          <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-xs sm:text-sm font-semibold ${dayEvents.length > 0 ? 'text-gray-900' : 'text-gray-400'}">${dayNum}</span>
+          ${hasSaved ? '<span class="text-red-600 text-xs" title="Includes saved trip event">★</span>' : ''}
+        `;
+        cellEl.appendChild(topRow);
+
+        if (dayEvents.length > 0) {
+          const desktopList = document.createElement('div');
+          desktopList.className = 'hidden sm:flex flex-col gap-1 overflow-hidden';
+          dayEvents.slice(0, 3).forEach(ev => {
+            const meta = CATEGORY_META[ev.category];
+            const isStarred = state.savedIds.has(ev.id);
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.onclick = (e) => { e.stopPropagation(); openDayModal(dateStr, ev.id); };
+            pill.className = `w-full text-left px-1.5 py-0.5 rounded-md text-[11px] font-medium border truncate flex items-center gap-1 transition-transform active:scale-[0.99] ${meta.pillClass}`;
+            pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full shrink-0 ${meta.dotClass}"></span><span class="truncate">${isStarred ? '★ ' : ''}${ev.title}</span>`;
+            desktopList.appendChild(pill);
+          });
+          if (dayEvents.length > 3) {
+            const moreBadge = document.createElement('div');
+            moreBadge.className = 'text-[11px] font-semibold text-gray-500 px-1.5 pt-0.5';
+            moreBadge.textContent = `+${dayEvents.length - 3} more`;
+            desktopList.appendChild(moreBadge);
+          }
+          cellEl.appendChild(desktopList);
+
+          const mobileDots = document.createElement('div');
+          mobileDots.className = 'flex sm:hidden flex-wrap items-center gap-1 mt-auto pt-1';
+          dayEvents.slice(0, 5).forEach(ev => {
+            const dot = document.createElement('span');
+            dot.className = `w-2 h-2 rounded-full ${CATEGORY_META[ev.category].dotClass}`;
+            mobileDots.appendChild(dot);
+          });
+          cellEl.appendChild(mobileDots);
+        }
+        grid.appendChild(cellEl);
+      }
+    }
+
+    function renderAgendaList(filteredEvents) {
+      const container = document.getElementById('agenda-view');
+      container.innerHTML = '';
+      const monthEvents = getEventsForMonth(state.month, filteredEvents);
+
+      monthEvents.forEach(ev => {
+        const meta = CATEGORY_META[ev.category];
+        const isStarred = state.savedIds.has(ev.id);
+        const card = document.createElement('article');
+        card.onclick = () => openDayModal(ev.startDate, ev.id);
+        card.className = 'bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 hover:border-gray-300 hover:shadow-xs transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3.5">
+            <div class="w-1.5 self-stretch rounded-full shrink-0 ${meta.dotClass}"></div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${meta.badgeClass}">
+                  <span class="w-1.5 h-1.5 rounded-full ${meta.dotClass}"></span>${meta.label}
+                </span>
+                <span class="text-xs font-semibold text-gray-500">${ev.dateLabel}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-gray-900">${ev.title}</h3>
+              <p class="text-xs sm:text-sm font-medium text-gray-600 mt-0.5">${ev.venue}</p>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1.5 leading-relaxed">${ev.details}</p>
+              ${ev.category !== 'street' && ev.url ? `
+                <div class="mt-2.5">
+                  <a href="${ev.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-xs font-semibold text-red-700 hover:text-red-900 underline underline-offset-2">
+                    <span>Official Info / Tickets ↗</span>
+                  </a>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="flex sm:flex-col items-center sm:items-end justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100">
+            <button type="button" onclick="toggleStarEvent('${ev.id}', event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${isStarred ? 'bg-red-100 border-red-300 text-red-900' : 'bg-white border-gray-200 text-gray-700 hover:bg-amber-50'}">
+              <span>${isStarred ? '★ Saved' : '☆ Save'}</span>
+            </button>
+            <button type="button" onclick="downloadEventICS('${ev.id}', event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 bg-sand text-gray-700 hover:bg-gray-100 transition-colors">
+              <span>+ .ics</span>
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      const filteredEvents = getFilteredEvents();
+      updateControlsUI(filteredEvents);
+      const monthEvents = getEventsForMonth(state.month, filteredEvents);
+      const calendarView = document.getElementById('calendar-view');
+      const agendaView = document.getElementById('agenda-view');
+      const emptyState = document.getElementById('empty-state');
+
+      if (state.view === 'grid') {
+        calendarView.classList.remove('hidden'); agendaView.classList.add('hidden'); emptyState.classList.add('hidden');
+        renderCalendarGrid(filteredEvents);
+      } else {
+        calendarView.classList.add('hidden');
+        if (monthEvents.length === 0) {
+          agendaView.classList.add('hidden'); emptyState.classList.remove('hidden');
+        } else {
+          agendaView.classList.remove('hidden'); emptyState.classList.add('hidden');
+          renderAgendaList(filteredEvents);
+        }
+      }
+    }
+
+    function openDayModal(dateStr, highlightEventId = null) {
+      state.activeModalDate = dateStr;
+      state.activeModalEventId = highlightEventId;
+      const filteredEvents = getFilteredEvents();
+      let dayEvents = getEventsForDate(dateStr, filteredEvents);
+      if (highlightEventId) {
+        dayEvents = [...dayEvents].sort((a, b) => a.id === highlightEventId ? -1 : b.id === highlightEventId ? 1 : 0);
+      }
+
+      document.getElementById('modal-subtitle').textContent = `${dayEvents.length} ${dayEvents.length === 1 ? 'Event' : 'Events'} Scheduled`;
+      document.getElementById('modal-title').textContent = formatHumanDate(dateStr);
+
+      const modalBody = document.getElementById('modal-body');
+      modalBody.innerHTML = '';
+
+      dayEvents.forEach(ev => {
+        const meta = CATEGORY_META[ev.category];
+        const isStarred = state.savedIds.has(ev.id);
+        const isHighlighted = ev.id === highlightEventId;
+        const card = document.createElement('div');
+        card.className = `rounded-2xl border p-4 sm:p-5 transition-all ${isHighlighted ? 'border-gray-400 bg-sand/70 ring-2 ring-gray-900/5' : 'border-gray-200 bg-white'}`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${meta.badgeClass}">
+              <span class="w-2 h-2 rounded-full ${meta.dotClass}"></span>${meta.label}
+            </span>
+            <span class="text-xs font-semibold text-gray-500">${ev.dateLabel}</span>
+          </div>
+          <h4 class="text-base sm:text-lg font-bold text-gray-900">${ev.title}</h4>
+          <div class="mt-1.5 text-xs sm:text-sm font-medium text-gray-700">${ev.venue}</div>
+          <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">${ev.details}</p>
+          <div class="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center gap-2.5">
+            ${getEventLinkHtml(ev)}
+            <button type="button" onclick="toggleStarEvent('${ev.id}', event)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${isStarred ? 'bg-red-100 border-red-300 text-red-950' : 'bg-white border-gray-200 text-gray-800 hover:bg-red-50 hover:border-red-300'}">
+              <span>${isStarred ? '★ Saved to My Trip' : '☆ Save to My Trip'}</span>
+            </button>
+            <button type="button" onclick="downloadEventICS('${ev.id}', event)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-gray-200 bg-sand text-gray-800 hover:bg-gray-100 transition-colors">
+              <span>Download .ics</span>
+            </button>
+          </div>
+        `;
+        modalBody.appendChild(card);
+      });
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      state.activeModalDate = null;
+      state.activeModalEventId = null;
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden'); toast.classList.add('inline-flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('inline-flex'); }, 2200);
+    }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.activeModalDate) closeModal(); });
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
